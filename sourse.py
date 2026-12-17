@@ -1,0 +1,44 @@
+import math
+
+def euler_totient(n):
+    res = []
+    for i in range(1, n):
+        if math.gcd(i, n) == 1:
+            res.append(i)
+    return res
+
+def calc_phi(p, q):
+    return (p - 1) * (q - 1)
+
+def calc_e(fi):
+
+    e = 3
+    while math.gcd(e, fi) != 1:
+        e += 2
+    return e
+
+
+def evclid(fi, e):
+    a, b = fi, e
+
+    x1, x2, y1, y2 = 0, 1, 1, 0
+
+    while b > 0:
+        q = a // b
+        r = a - q * b
+        x = x2 - q * x1
+        y = y2 - q * y1
+
+        a = b
+        b = r
+        x2 = x1
+        x1 = x
+
+        y2 = y1
+        y1 = y
+
+    return y2 % fi
+
+
+
+
