@@ -40,5 +40,23 @@ def evclid(fi, e):
     return y2 % fi
 
 
+alphabet = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя"
+ru_dict = {letter: i for i, letter in enumerate(alphabet, start=1)}
+rev_dict = {v: k for k, v in ru_dict.items()}
+
+
+def crypting_nums(*lit):
+    nums = []
+    for i in lit:
+        nums.append(ru_dict[i])
+    return nums
+
+
+def encrypting_nums(nums):
+    lits = []
+    for i in nums:
+        lits.append(rev_dict[i])
+    return lits
+
 
 
