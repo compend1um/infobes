@@ -1,4 +1,3 @@
-
 from sourse import calc_phi
 from sourse import calc_e
 from sourse import evclid
@@ -6,7 +5,8 @@ from sourse import crypting_nums
 from sourse import encrypting_nums
 
 
-lit1, lit2, lit3 = input("Введите открытое сообщение: ")
+raw = input("Введите открытое сообщение: ")
+lit1, lit2, lit3 = raw
 num1, num2, num3 = crypting_nums(lit1, lit2, lit3)
 
 p = 101
@@ -28,4 +28,9 @@ encrypted_nums = [i ** d % n for i in crypted_nums]
 
 encrypted_lits = encrypting_nums(encrypted_nums)
 
-print(f"Расшифрованное сообщение: {encrypted_lits[0]}{encrypted_lits[1]}{encrypted_lits[2]}")
+result = ''.join(
+    ch.upper() if r.isupper() else ch
+    for ch, r in zip(encrypted_lits, raw)
+)
+
+print(f"Расшифрованное сообщение: {result}")

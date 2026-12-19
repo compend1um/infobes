@@ -11,7 +11,6 @@ def calc_phi(p, q):
     return (p - 1) * (q - 1)
 
 def calc_e(fi):
-
     e = 3
     while math.gcd(e, fi) != 1:
         e += 2
@@ -48,7 +47,7 @@ rev_dict = {v: k for k, v in ru_dict.items()}
 def crypting_nums(*lit):
     nums = []
     for i in lit:
-        nums.append(ru_dict[i])
+        nums.append(ru_dict[i.lower()])
     return nums
 
 
@@ -57,6 +56,3 @@ def encrypting_nums(nums):
     for i in nums:
         lits.append(rev_dict[i])
     return lits
-
-
-
