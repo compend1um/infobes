@@ -54,5 +54,5 @@ def crypting_nums(*lit):
 def encrypting_nums(nums):
     lits = []
     for i in nums:
-        lits.append(rev_dict[i])
+        lits.append(rev_dict[i].upper())
     return lits
